@@ -21,6 +21,7 @@ import {
   SearchIcon,
   TriangleAlertIcon,
 } from "lucide-react";
+import { usePostHog } from "posthog-js/react";
 import { ComponentType, ReactNode, useRef } from "react";
 
 type Props = {
@@ -82,6 +83,7 @@ export default function MultiSelectCombobox({
   hasNext = false,
   toLoadMoreText,
 }: Props) {
+  const posthog = usePostHog();
   const listRef = useRef<HTMLDivElement | null>(null);
   const scrollId = useRef<NodeJS.Timeout | undefined>(undefined);
 
@@ -98,7 +100,12 @@ export default function MultiSelectCombobox({
         className
       )}
     >
-      <Popover>
+      <Popover
+        onOpenChange={(open) => {
+          if (!open) return;
+          posthog.capture("Filter Opened", { Filter: label });
+        }}
+      >
         <PopoverTrigger asChild>
           <Button
             aria-label={label}

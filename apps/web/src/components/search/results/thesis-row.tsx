@@ -18,6 +18,7 @@ import { cn } from "@/components/ui/utils";
 import { routeHistoryAtom } from "@/lib/store/main";
 import { TThesis } from "@/server/meili/types";
 import { useSetAtom } from "jotai";
+import { usePostHog } from "posthog-js/react";
 import { ReactNode } from "react";
 
 type Props =
@@ -50,6 +51,7 @@ export default function ThesisRow({
   pagePathname,
 }: Props) {
   const setRouteHistory = useSetAtom(routeHistoryAtom);
+  const posthog = usePostHog();
   const hash = thesis ? `#${getThesisRowId(thesis.id)}` : "";
   const setPrevious = () => {
     setRouteHistory((p) => [
@@ -118,6 +120,9 @@ export default function ThesisRow({
             aria-label="PDF İndir"
             target="_blank"
             href={thesis.pdf_url}
+            onClick={() =>
+              posthog.capture("Downloaded PDF", { "Thesis ID": thesis.id })
+            }
             variant="destructive-ghost"
             size="icon"
             className="rounded-lg text-[1.75rem] leading-none"

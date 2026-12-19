@@ -1,4 +1,5 @@
 import { metricsRoute } from "@/app/metrics/_components/constants";
+import CaptureOnClick from "@/components/capture-on-click";
 import ThemeButton from "@/components/theme-button";
 import { LinkCustom } from "@/components/ui/button";
 import { cn } from "@/components/ui/utils";
@@ -47,11 +48,21 @@ export default async function Footer({
             <span className="px-0.5 md:px-0.75 text-muted-more-foreground">
               •
             </span> */}
-            <FooterLink href={sc.x.href}>{sc.x.name}</FooterLink>
+            <CaptureOnClick
+              event="Outbound Link Clicked"
+              properties={{ Destination: sc.x.name, Location: "Footer" }}
+            >
+              <FooterLink href={sc.x.href}>{sc.x.name}</FooterLink>
+            </CaptureOnClick>
             <span className="px-0.5 md:px-0.75 text-muted-more-foreground">
               •
             </span>
-            <FooterLink href={sc.github.href}>{sc.github.name}</FooterLink>
+            <CaptureOnClick
+              event="Outbound Link Clicked"
+              properties={{ Destination: sc.github.name, Location: "Footer" }}
+            >
+              <FooterLink href={sc.github.href}>{sc.github.name}</FooterLink>
+            </CaptureOnClick>
             <span className="px-0.5 md:px-0.75 text-muted-more-foreground">
               •
             </span>
