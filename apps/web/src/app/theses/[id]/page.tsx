@@ -1,4 +1,5 @@
 import NavigationSection from "@/app/theses/[id]/_components/NavigationSection";
+import PdfLinkButton from "@/app/theses/[id]/_components/PdfLinkButton";
 import ThesisRemoved from "@/app/theses/[id]/_components/ThesisRemoved";
 import GoBackBar from "@/app/theses/[id]/go-back-bar";
 import { getSimilarTheses } from "@/app/theses/[id]/helpers";
@@ -8,7 +9,7 @@ import DetailsListItemSubjects from "@/app/theses/_components/details-list-item-
 import DetailsListItemUniversity from "@/app/theses/_components/details-list-item-university";
 import { searchRoute } from "@/components/search/constants";
 import ThesisRowList from "@/components/search/results/thesis-row-list";
-import { Button, LinkButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { siteTitle } from "@/lib/constants";
 import { getTwitterMeta } from "@/lib/helpers";
 import { isThesisBlocked } from "@/server/blocked-theses";
@@ -90,15 +91,7 @@ export default async function Page({ params }: Props) {
       </h2>
       <div className="pt-4.5 flex flex-wrap items-start justify-start gap-1.5">
         {thesis.pdf_url ? (
-          <LinkButton
-            href={thesis.pdf_url}
-            target="_blank"
-            size="sm"
-            variant="destructive"
-          >
-            <span className="text-xl leading-none -ml-1.5 font-icon icon-pdf" />
-            <p className="shrink min-w-0">PDF İndir</p>
-          </LinkButton>
+          <PdfLinkButton thesisId={thesis.id} href={thesis.pdf_url} />
         ) : (
           <Button size="sm" variant="destructive" disabled>
             <span className="text-xl leading-none -ml-1.5 font-icon icon-pdf-x" />

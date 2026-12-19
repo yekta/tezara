@@ -1,3 +1,4 @@
+import CaptureOnClick from "@/components/capture-on-click";
 import ScIcon from "@/components/icons/sc-icon";
 import Logo from "@/components/logo/logo";
 import NavbarTabs from "@/components/navigation/navbar-tabs";
@@ -46,28 +47,38 @@ export default async function Navbar({}: { className?: string }) {
           </LinkButton>
         </NavigationMenuItem> */}
         <NavigationMenuItem asChild>
-          <LinkButton
-            aria-label={sc.x.name}
-            href={sc.x.href}
-            size="icon"
-            variant="ghost"
-            className="size-8.5 rounded-lg"
-            target="_blank"
+          <CaptureOnClick
+            event="Outbound Link Clicked"
+            properties={{ Destination: sc.x.name, Location: "Navbar" }}
           >
-            <ScIcon slug={sc.x.slug} className="size-6 shrink-0" />
-          </LinkButton>
+            <LinkButton
+              aria-label={sc.x.name}
+              href={sc.x.href}
+              size="icon"
+              variant="ghost"
+              className="size-8.5 rounded-lg"
+              target="_blank"
+            >
+              <ScIcon slug={sc.x.slug} className="size-6 shrink-0" />
+            </LinkButton>
+          </CaptureOnClick>
         </NavigationMenuItem>
         <NavigationMenuItem asChild>
-          <LinkButton
-            aria-label={sc.github.name}
-            href={sc.github.href}
-            size="icon"
-            variant="ghost"
-            className="size-8.5 rounded-lg"
-            target="_blank"
+          <CaptureOnClick
+            event="Outbound Link Clicked"
+            properties={{ Destination: sc.github.name, Location: "Navbar" }}
           >
-            <ScIcon slug={sc.github.slug} className="size-6 shrink-0" />
-          </LinkButton>
+            <LinkButton
+              aria-label={sc.github.name}
+              href={sc.github.href}
+              size="icon"
+              variant="ghost"
+              className="size-8.5 rounded-lg"
+              target="_blank"
+            >
+              <ScIcon slug={sc.github.slug} className="size-6 shrink-0" />
+            </LinkButton>
+          </CaptureOnClick>
         </NavigationMenuItem>
       </div>
     </NavbarWrapper>
